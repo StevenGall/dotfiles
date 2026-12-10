@@ -75,12 +75,6 @@ port_install bash
 # Provides enhanced programmable tab completion for the Bash shell. (brew: bash-completion2)
 port_install bash-completion
 
-# Switch to using MacPorts bash as default shell
-if ! grep -qF "${PORT_PREFIX}/bin/bash" /etc/shells; then
-	echo "${PORT_PREFIX}/bin/bash" | sudo tee -a /etc/shells
-	chsh -s "${PORT_PREFIX}/bin/bash"
-fi
-
 # Installs a non-interactive command-line utility for downloading files from the web (HTTP, HTTPS, FTP).
 port_install wget
 
