@@ -1,5 +1,11 @@
 # Path modifications
 export PATH="/usr/local/bin:$PATH"
+
+# MacPorts (Intel Macs; see ports.sh)
+if [ -d /opt/local/bin ]; then
+	export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+	export MANPATH="/opt/local/share/man:$MANPATH"
+fi
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 

@@ -36,7 +36,9 @@ source ~/.zprofile     # reload shell config after changes
 .exports              → Env vars (editor, history, locale, Android SDK)
 .path                 → PATH additions (Homebrew, ~/.local/bin, Volta, Android SDK)
 .wgetrc               → wget defaults
-brew.sh               → Homebrew package installs (75+ packages)
+setup.sh              → Runs brew.sh on Apple Silicon, ports.sh on Intel
+brew.sh               → Homebrew package installs (75+ packages, Apple Silicon)
+ports.sh              → MacPorts package installs (Intel Macs, mirrors brew.sh)
 brew-install.sh       → Installs Homebrew itself
 ohmyz.sh              → Installs Oh My Zsh
 bootstrap.sh          → Deployment script (rsync to ~/)
@@ -75,6 +77,10 @@ Packages in `brew.sh` are grouped by category. When adding packages, place them 
 
 Each package gets a `#comment` above its `brew install` line.
 
+### ports.sh mirrors brew.sh
+
+`ports.sh` installs the same packages with MacPorts for Intel Macs, which Homebrew no longer supports. Its sections are in the same order as brew.sh. When you add or remove a package in brew.sh, make the same change in ports.sh: check the MacPorts name (`port info <name>` or https://ports.macports.org), note it in the comment if it differs from the formula name, and add GUI casks to the `CASKS` list instead. If MacPorts has no port, say so in a comment.
+
 ## Gotchas
 
 - **rsync mirrors directory structure**: A file at `dotfiles/.claude/settings.json` becomes `~/.claude/settings.json`. This means `.claude/settings.json` in this repo IS the global Claude Code config.
@@ -85,6 +91,7 @@ Each package gets a `#comment` above its `brew install` line.
 - **iTerm2 rewrites `~/.claude/settings.json`**: Enabling iTerm2's Claude Code integration adds `cc-status` hooks for every event and reserializes the file with escaped slashes (`\/`). Normalize it with `jq . ~/.claude/settings.json > .claude/settings.json` when capturing. The hooks call `~/.config/iterm2/cc-status`, a symlink that iTerm2 creates and this repo doesn't track.
 - **`cp` and `rm` are aliased to interactive**: Use `command cp -f` / `command rm -f` in scripts and agent steps, or they prompt and silently do nothing.
 - **`shfmt` auto-formatting**: A PostToolUse hook runs `shfmt` on `.sh` files after edits. Install shfmt first: `brew install shfmt`.
+- **Use `sysctl -n hw.optional.arm64` to detect Apple Silicon, not `uname -m`**: under Rosetta `uname -m` reports x86_64 on an Apple Silicon Mac.
 - **brew.sh uses `--cask` for GUI apps**: Formulae are CLI tools; casks are `.app` bundles. Always use `brew install --cask` for GUI apps in `brew.sh`.
 - **`settings.local.json` churns**: Plugin hooks and session permissions accumulate per-session. Expect noisy diffs — commit intentionally, not reflexively.
 

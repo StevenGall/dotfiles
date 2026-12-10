@@ -28,9 +28,9 @@ Minimal, reproducible, and pragmatic:
 | `.extra` | **Not tracked** — machine-specific overrides (secrets, tokens, etc.) |
 | `.local-overrides` | **Not tracked** — template for machine-specific PATH/aliases/env vars |
 
-### Development Tools (via `brew.sh`)
+### Development Tools (via `brew.sh` or `ports.sh`)
 
-The `brew.sh` script installs 70+ packages organized by category:
+The `brew.sh` script (Homebrew, Apple Silicon) and `ports.sh` script (MacPorts, Intel) install 70+ packages organized by category:
 
 - **Core Unix**: coreutils, findutils, bash, wget, grep, openssh, tmux
 - **Search & Text**: ripgrep, ack, jq, httpie, tree
@@ -84,15 +84,17 @@ cd ~/git/dotfiles
 ./ohmyz.sh
 ```
 
-**3. Install Homebrew** — macOS package manager:
+**3. Install packages** — all dev tools, apps, and utilities:
 ```bash
-./brew-install.sh
+./setup.sh
 ```
 
-**4. Install packages** — all dev tools, apps, and utilities:
-```bash
-./brew.sh
-```
+`setup.sh` picks the package manager for the Mac it runs on:
+
+- **Apple Silicon**: installs Homebrew if needed (`brew-install.sh`), then runs `brew.sh`.
+- **Intel**: runs `ports.sh`, which installs the same tools with [MacPorts](https://www.macports.org/). Homebrew's installer no longer supports Intel Macs. Install MacPorts first with the installer for your macOS version from <https://www.macports.org/install.php>. For GUI apps, `ports.sh` uses Homebrew casks if an older Homebrew that still runs on Intel is installed (with auto-update off); otherwise it lists the apps to download yourself.
+
+You can also run `./brew.sh` or `./ports.sh` directly.
 
 ### How It Works
 
