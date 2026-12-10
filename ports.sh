@@ -139,10 +139,12 @@ port_install grpcurl
 port_install watch
 #pygments is a syntax highlighting library used by oh-my-zsh plugins like common-aliases. (brew: pygments)
 port_install py-pygments
+port_select_newest pygments
 
 #Install vendor tools
-#AWS CLI (brew: awscli)
+#AWS CLI (brew: awscli). Installs as aws-3.x; `port select` makes it plain `aws`.
 port_install py-awscli2
+port_select_newest awscli
 #GitHub CLI
 port_install gh
 
@@ -246,7 +248,9 @@ else
 fi
 
 #Remove inactive versions of ports.
-sudo port -N uninstall inactive
+if [ -n "$(port -q installed inactive 2>/dev/null)" ]; then
+	sudo port -N uninstall inactive
+fi
 
 if [ ${#FAILED[@]} -gt 0 ]; then
 	echo ""
