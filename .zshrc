@@ -39,7 +39,10 @@ plugins=(
 source $ZSH/oh-my-zsh.sh
 
 # Load syntax highlighting (should be last)
-source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null || true
+for file in /opt/homebrew/share /usr/local/share /opt/local/share; do
+    [[ -f "$file/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && source "$file/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" && break
+done
+unset file
 
 # Load iTerm2 integration if it exists
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"

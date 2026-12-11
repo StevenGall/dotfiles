@@ -10,8 +10,9 @@ Compare the actual system state against the dotfiles repository to identify drif
 
 ## Checks to Perform
 
-### 1. Homebrew Packages
-- Run `brew list --formula` and `brew list --cask` to get installed packages
+### 1. Packages
+- On Intel Macs with MacPorts (`port` on PATH), compare `port installed requested` against the `port_install <name>` lines in `ports.sh` instead, and `brew list --cask` against its `CASKS` list.
+- On Apple Silicon, run `brew list --formula` and `brew list --cask` to get installed packages
 - Parse `brew.sh` to extract expected packages (lines matching `brew install <name>`)
 - Report:
   - **Missing**: packages in brew.sh that are NOT installed

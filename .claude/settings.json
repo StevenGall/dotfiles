@@ -212,5 +212,7 @@
     }
   },
   "tui": "fullscreen",
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "agentPushNotifEnabled": true,
+  "inputNeededNotifEnabled": true
 }

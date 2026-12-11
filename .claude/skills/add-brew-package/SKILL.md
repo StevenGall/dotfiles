@@ -1,6 +1,6 @@
 ---
 name: add-brew-package
-description: Add a Homebrew package to brew.sh in the correct category section with a descriptive comment
+description: Add a Homebrew package to brew.sh, and its MacPorts equivalent to ports.sh, in the correct category section with a descriptive comment
 disable-model-invocation: true
 ---
 
@@ -36,7 +36,12 @@ The user should provide:
    - Productivity tools
 3. **Determine the correct section** based on the package's purpose
 4. **Add the package** with a comment matching the style: `#description\nbrew install <package>`
-5. **Show the user** the exact insertion point and the lines added
+5. **Mirror it in `ports.sh`** (MacPorts, for Intel Macs), in the same section:
+   - For a formula, find the MacPorts name with `port info <name>` if MacPorts is installed, or `curl -s https://ports.macports.org/api/v1/ports/<name>/`. Add `port_install <port-name>`, with `(brew: <formula>)` in the comment if the names differ.
+   - For a versioned tool (MacPorts' unversioned port is an obsolete stub pointing at e.g. `kubectl-1.37`), use `port_install_versioned <name>` instead of `port_install`.
+   - For a cask, add the cask name to the `CASKS` list instead.
+   - If MacPorts has no port, add a comment saying so rather than skipping silently.
+6. **Show the user** the exact insertion points and the lines added in both files
 
 ## Style Guide
 
