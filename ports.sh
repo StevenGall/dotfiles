@@ -141,6 +141,8 @@ port_install py-awscli2
 port_select_newest awscli
 #GitHub CLI
 port_install gh
+#Claude Code - Anthropic's agentic coding CLI (`claude`) (brew: --cask claude-code)
+port_install claude-code
 
 #infrastructure tools
 #terraform (MacPorts: current terraform-1.x, made the default with `port select`)
