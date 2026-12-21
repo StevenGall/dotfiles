@@ -91,6 +91,8 @@ brew install pygments
 brew install awscli
 #GitHub CLI
 brew install gh
+#Claude Code - Anthropic's agentic coding CLI (`claude`)
+brew install --cask claude-code
 #Sourcetree - Git GUI by Atlassian
 brew install --cask sourcetree
 
